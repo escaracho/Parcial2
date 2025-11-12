@@ -87,17 +87,21 @@ public class AVL<E extends Comparable<E>> implements AVLTDA<E> {
 
     private NodoAVL<E> rebalance(NodoAVL<E> node, E data) {
         int balance = getBalance(node);
-        if (balance > 1 && comp.compare(data, node.right.data) > 0) {
+        // Caso Right-Right: subárbol derecho es más pesado y su hijo derecho también
+        if (balance > 1 && getBalance(node.right) >= 0) {
             return leftRotate(node);
         }
-        if (balance > 1 && comp.compare(data, node.right.data) < 0) {
+        // Caso Right-Left: subárbol derecho es más pesado pero su hijo izquierdo también
+        if (balance > 1 && getBalance(node.right) < 0) {
             node.right = rightRotate(node.right);
             return leftRotate(node);
         }
-        if (balance < -1 && comp.compare(data, node.left.data) < 0) {
+        // Caso Left-Left: subárbol izquierdo es más pesado y su hijo izquierdo también
+        if (balance < -1 && getBalance(node.left) <= 0) {
             return rightRotate(node);
         }
-        if (balance < -1 && comp.compare(data, node.left.data) > 0) {
+        // Caso Left-Right: subárbol izquierdo es más pesado pero su hijo derecho también
+        if (balance < -1 && getBalance(node.left) > 0) {
             node.left = leftRotate(node.left);
             return rightRotate(node);
         }

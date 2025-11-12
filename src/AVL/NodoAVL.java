@@ -11,4 +11,20 @@ public class NodoAVL<E> {
         this.right = null;
         this.height = 1;
     }
+
+    public E getData() {
+        return data;
+    }
+
+    public NodoAVL<E> getLeft() {
+        return left;
+    }
+
+    public NodoAVL<E> getRight() {
+        return right;
+    }
+
+    public int getHeight() {
+        return height;
+    }
 }
